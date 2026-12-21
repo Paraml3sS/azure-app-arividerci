@@ -1,6 +1,7 @@
 ﻿using Azure.Messaging.ServiceBus;
 
-const string serviceBusConnectionString = "Endpoint=sb://az-course-bus.servicebus.windows.net/;SharedAccessKeyName=RootManageSharedAccessKey;SharedAccessKey=kxnUNhOVYIVsgpd4J9cApOzTyxoVpVyjT+ASbFGk/4o=";
+var serviceBusConnectionString = Environment.GetEnvironmentVariable("SERVICEBUS_CONNECTION_STRING")
+    ?? throw new InvalidOperationException("Set the SERVICEBUS_CONNECTION_STRING environment variable.");
 
 const string queueName = "az-course-bus-queue-1";
 const int maxNumOfMessages = 3;

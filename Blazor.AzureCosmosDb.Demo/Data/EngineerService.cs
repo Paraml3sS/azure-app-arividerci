@@ -4,9 +4,15 @@ namespace Blazor.AzureCosmosDb.Demo.Data
 {
     public class EngineerService : IEngineerService
     {
-        private readonly string CosmosDbConnectionString = "AccountEndpoint=https://az-cosmosdb-arividerchi.documents.azure.com:443/;AccountKey=7U99Pk4t7eXyI4Q9RqByBtoAlmHdjGsT5guSKIKDBpo8pycAriSUT0jsbsPEuJpQUguaWM2tceFBACDbuXiWFA==;";
+        private readonly string CosmosDbConnectionString;
         private readonly string CosmosDbName = "Contractors";
         private readonly string CosmosDbContainerName = "Engineers";
+
+        public EngineerService(IConfiguration configuration)
+        {
+            CosmosDbConnectionString = configuration["CosmosDbConnectionString"]
+                ?? throw new InvalidOperationException("Set the CosmosDbConnectionString configuration value.");
+        }
 
         private Container GetContainerClient()
         {
